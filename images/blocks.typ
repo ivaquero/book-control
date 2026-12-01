@@ -1,5 +1,5 @@
 #import "@preview/consketcher:0.2.0": *
-#import "@preview/fletcher:0.5.8": edge
+#import "@preview/fletcher:0.6.0": edge
 
 #let feedback = figure(
   control-diagram(

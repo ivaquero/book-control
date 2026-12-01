@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#import "@preview/fletcher:0.5.8": *
+#import "@preview/fletcher:0.6.0": *
 #import "images/mechanics.typ": unicycle
 #show: chapter-style.with(title: "最优控制", info: info)
 
