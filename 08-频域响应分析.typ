@@ -101,7 +101,7 @@ $ k_2 = frac(B - A j, 2) G(j ω_i) $
 其中，$G(j ω_i) = |G(j ω_i)|e^(j∠G(j ω_i))$。
 
 #tip[
-  $s = j ω_i$时，Laplace 变换即为 Fourier 变换。实信号函数的 Fourier 变换属于 Hermite 函数，符合共轭对称。
+  $s = j ω_i$时，Laplace 变换即为 Fourier 变换。实信号的 Fourier 变换满足 *Hermitian 对称性*，即$F(-j ω) = macron(F(j ω))$，故其幅度谱为偶函数、相位谱为奇函数。
 ]
 
 使用复数的极坐标形式，可得

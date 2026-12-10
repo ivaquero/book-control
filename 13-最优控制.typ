@@ -122,7 +122,7 @@ $ 𝒖^* ∈ Ω $
 = 动态规划
 <动态规划>
 
-动态规划由 Richard Bellman 于 1966 年在《Science》上发表。
+动态规划（dynamic programming）由 Richard Bellman 于 20 世纪 50 年代提出，其标志性论文 "Dynamic Programming" 发表于 1957 年的《Science》，同年由 Princeton University Press 出版同名专著。
 
 == 高度控制
 <高度控制>

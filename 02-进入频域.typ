@@ -46,9 +46,9 @@ $ dot(x) = 𝑨(t) x + 𝑩(t) u $
 其中，矩阵$𝑨(t)$和$𝑩(t)$的元素均随时间变化。
 
 #let (x1, y1, y12) = lq.load-txt(read("data/superstition.csv"))
-#trans-linear(x1, y1, y12, lq.vec.multiply(y2, 2), kind: "skip")
+#trans-linear(x1, y1, y12, lq.vec.multiply(y12, 2), kind: "skip")
 #let (x2, y2, y22) = lq.load-txt(read("data/superstition2.csv"))
-#trans-linear(x2, y2, y22, lq.vec.multiply(y2, 2), kind: "skip")
+#trans-linear(x2, y2, y22, lq.vec.multiply(y22, 2), kind: "skip")
 #trans-linear(
   x1,
   lq.vec.add(y1, y2),
@@ -133,24 +133,18 @@ $
 两个多项式相乘可以通过对多项式系数进行离散卷积来实现，对此计算有如下法则。
 
 #theorem(ctext("FOILMM 法则"))[
-  对多项式$a_1 x^2 + b_1 x + c_1$和$a_2 x^2 + b_2 x + c_2$，分别计算
-  #columns(3)[
-    - First: $a_1 a_2 x^4$
-    - Middle First: $b_1 a_2 x^3$
+  对多项式$a_1 x^2 + b_1 x + c_1$和$a_2 x^2 + b_2 x + c_2$，按幂次收集同类项，每个幂次是若干乘积项之和：
 
-    #colbreak()
-    - Outer: $a_1 c_2 x^2$
-    - Inner: $a_2 c_1 x^2$
-
-    #colbreak()
-    - Last: $c_1 c_2$
-    - Middle Last: $b_1 c_2 x$
-  ]
+  - $x^4$：$a_1 a_2$（First）
+  - $x^3$：$a_1 b_2 + b_1 a_2$（Middle First）
+  - $x^2$：$a_1 c_2 + b_1 b_2 + c_1 a_2$（Outer、Middle Middle、Inner）
+  - $x^1$：$b_1 c_2 + c_1 b_2$（Middle Last）
+  - $x^0$：$c_1 c_2$（Last）
 
   从而有
 
   $
-    (a_1 a_2)x^4 + b_1 a_2 x^3 + (a_1 c_2 + a_2 c_1)x^2 + b_1 c_2 x + c_1 c_2
+    (a_1 a_2)x^4 + (a_1 b_2 + b_1 a_2)x^3 + (a_1 c_2 + b_1 b_2 + c_1 a_2)x^2 + (b_1 c_2 + c_1 b_2)x + c_1 c_2
   $
 ]
 
