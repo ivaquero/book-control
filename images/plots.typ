@@ -1,4 +1,4 @@
-#import "@preview/gribouille:0.10.0": *
+#import "@preview/gribouille:0.11.0": *
 #import "@preview/subpar:0.2.2": grid as sgrid
 
 // ---- 视觉参数 -------------------------------------------------------------
@@ -18,7 +18,6 @@
   panel-grid-minor: element-line(stroke: 0.4pt, colour: _grid-colour),
 )
 
-// ---- 刻度规划：复现 lilaq 在 50pt 高小图上的稀疏刻度 -----------------------
 // 约 3 段的“整齐”步长。
 #let _tick-values(lo, hi, target: 3) = {
   let raw = (hi - lo) / target
@@ -127,7 +126,6 @@
   height: height,
 )
 
-// ---- 数据辅助（纯 Typst，不再依赖 lilaq） ----------------------------------
 // 读取 CSV 文本为按列组织的浮点数组，忽略空行与以 `#` 开头的注释行。
 #let load-txt(data, delimiter: ",") = {
   let rows = data.split("\n").map(row => row.trim()).filter(row => row != "" and not row.starts-with("#"))
