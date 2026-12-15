@@ -14,7 +14,7 @@ function [Aa, Ba, Qa, Sa, R] = f3_lqr_input_augment_matrix_delta_u(A, B, Q, R, S
     % 构建增广矩阵Ba
     Ba = [B; zeros(n, p); eye(p)];
     % 构建增广矩阵Qa
-    Qa = transpose(Ca) * Q * Ca;
+    Qa = Ca' * Q * Ca;
     % 构建增广矩阵Sa
-    Sa = transpose(Ca) * S * Ca;
+    Sa = Ca' * S * Ca;
 end

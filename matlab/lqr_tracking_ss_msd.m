@@ -70,9 +70,9 @@ Aa = [A zeros(n); zeros(n) AD];
 % 构建增广矩阵Ba，参考式（4.5.5b）
 Ba = [B; zeros(n, 1)];
 % 构建增广矩阵Sa，参考式（4.5.8b）
-Sa = transpose(Ca) * S * Ca;
+Sa = Ca' * S * Ca;
 % 构建增广矩阵Qa，参考式（4.5.8b）
-Qa = transpose(Ca) * Q * Ca;
+Qa = Ca' * Q * Ca;
 
 % 读取模块[F1]，计算系统反馈增益，F
 [F] = f1_lqr_gain(Aa, Ba, Qa, R, Sa);

@@ -95,7 +95,7 @@ git clone --depth 1 --branch main https://github.com/typst/packages typst
 目前部分图表采用 drawio 制作，后面会使用如下 typst 包重新绘制，力争实现全书代码 typst 占比100%。
 
 - [consketcher](https://github.com/ivaquero/typst-consketcher)：框图
-- [lilaq](https://github.com/lilaq-project/lilaq)：数据图
+- [gribouille](https://github.com/mcanouil/gribouille)：数据图
 - [typed-physics](https://github.com/GeronimoCastano/typed-physics)：力学和电学示意图
 
 ## 说明

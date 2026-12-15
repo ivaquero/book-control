@@ -17,13 +17,13 @@
   - 叠加性：$f(x_1 + x_2) = f(x_1) + f(x_2)$
 ]
 
-#let (x, y, y2) = lq.load-txt(read("data/homegeneity.csv"))
-#trans-linear(x, y, y2, lq.vec.multiply(y2, 2), kind: "skip")
+#let (x, y, y2) = load-txt(read("data/homegeneity.csv"))
+#trans-linear(x, y, y2, vec-mul(y2, 2), kind: "skip")
 #trans-linear(
   x,
-  lq.vec.multiply(y, 2),
-  lq.vec.multiply(y2, 2),
-  lq.vec.multiply(y2, 2),
+  vec-mul(y, 2),
+  vec-mul(y2, 2),
+  vec-mul(y2, 2),
   caption: "齐次性",
 )
 
@@ -45,15 +45,15 @@ $ dot(x) = 𝑨(t) x + 𝑩(t) u $
 
 其中，矩阵$𝑨(t)$和$𝑩(t)$的元素均随时间变化。
 
-#let (x1, y1, y12) = lq.load-txt(read("data/superstition.csv"))
-#trans-linear(x1, y1, y12, lq.vec.multiply(y12, 2), kind: "skip")
-#let (x2, y2, y22) = lq.load-txt(read("data/superstition2.csv"))
-#trans-linear(x2, y2, y22, lq.vec.multiply(y22, 2), kind: "skip")
+#let (x1, y1, y12) = load-txt(read("data/superstition.csv"))
+#trans-linear(x1, y1, y12, vec-mul(y12, 2), kind: "skip")
+#let (x2, y2, y22) = load-txt(read("data/superstition2.csv"))
+#trans-linear(x2, y2, y22, vec-mul(y22, 2), kind: "skip")
 #trans-linear(
   x1,
-  lq.vec.add(y1, y2),
-  lq.vec.add(y12, y22),
-  lq.vec.multiply(y12, 2),
+  vec-add(y1, y2),
+  vec-add(y12, y22),
+  vec-mul(y12, 2),
   caption: "叠加性",
 )
 

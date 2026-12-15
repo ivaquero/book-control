@@ -14,9 +14,9 @@ function [Aa, Ba, Qa, Sa, R, ud] = f2_input_augment_matrix_ss_u(A, B, Q, R, S, x
     % 构建增广矩阵Ba
     Ba = [B; zeros(n, p)];
     % 构建增广矩阵Qa
-    Qa = transpose(Ca) * Q * Ca;
+    Qa = Ca' * Q * Ca;
     % 构建增广矩阵Sa
-    Sa = transpose(Ca) * S * Ca;
+    Sa = Ca' * S * Ca;
     % 设计权重矩阵R（这里R不变）
     % R = R;
     % 计算稳态控制输入ud
